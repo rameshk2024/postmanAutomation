@@ -1,0 +1,133 @@
+{
+	"info": {
+		"_postman_id": "bbb020a1-0b1c-4a7d-97eb-f3c59416ebcf",
+		"name": "Airlines",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4296606"
+	},
+	"item": [
+		{
+			"name": "CreateUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Jimmy Doe\",\r\n  \"job\": \"Software Engineer L2\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "usersList",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Email verification: \", function () {\r",
+							"    var data = pm.response.json();\r",
+							"    console.log(data.data.email)\r",
+							"    pm.expect(data.data.email).to.eql(\"george.bluth@reqres.in\")\r",
+							"})\r",
+							"\r",
+							"pm.test(\"First Name verification: \", function () {\r",
+							"    var data = pm.response.json();\r",
+							"    console.log(data.data)\r",
+							"    console.log(data.data.first_name)\r",
+							"    pm.expect(data.data.first_name).to.eql(\"George\")\r",
+							"})\r",
+							"\r",
+							"pm.test(\"Support text verification: \", function () {\r",
+							"    var data = pm.response.json();\r",
+							"    console.log(data.support.text);\r",
+							"    pm.expect(data.support.text).to.contains(\"Tired of writing endless\")\r",
+							"})\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"Before request !!!\")\r",
+							"console.info(\"This is info\")\r",
+							"console.error(\"ERROR: error occured\")\r",
+							"console.warn(\"WARNING: This is just wanrning\")"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{url}}/api/users/1",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
